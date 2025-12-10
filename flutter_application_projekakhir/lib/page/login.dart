@@ -45,7 +45,6 @@ class _LoginPageState extends State<LoginPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              //logo
               const Icon(Icons.fastfood, size: 80, color: Colors.red),
               const SizedBox(height: 20),
               const Text(
@@ -57,7 +56,6 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: 40),
 
-              //input username
               TextField(
                 controller: usernameController,
                 decoration: InputDecoration(
@@ -70,7 +68,6 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: 20),
 
-              //input password
               TextField(
                 controller: passwordController,
                 obscureText: !isPasswordVisible,
@@ -96,7 +93,6 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: 30),
 
-              //tombol login
               SizedBox(
                 width: double.infinity,
                 height: 50,

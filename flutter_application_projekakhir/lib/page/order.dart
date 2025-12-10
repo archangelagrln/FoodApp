@@ -19,7 +19,7 @@ class OrderPage extends StatefulWidget {
 class _OrderPageState extends State<OrderPage> {
   final TextEditingController _jumlahController = TextEditingController();
   int totalHarga = 0;
-   bool showTotal = false;
+  bool showTotal = false;
 
   void _hitungTotal() {
     int jumlah = int.tryParse(_jumlahController.text) ?? 0;
@@ -36,11 +36,11 @@ class _OrderPageState extends State<OrderPage> {
         title: const Text("Detail Order"),
         backgroundColor: const Color(0xFFFFE6E1),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            //gambar menu
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: Image.asset(
@@ -52,7 +52,6 @@ class _OrderPageState extends State<OrderPage> {
             ),
             const SizedBox(height: 16),
 
-            //nama & harga
             Text(
               widget.nama,
               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -63,7 +62,6 @@ class _OrderPageState extends State<OrderPage> {
             ),
             const SizedBox(height: 16),
 
-            //input jumlah
             TextField(
               controller: _jumlahController,
               keyboardType: TextInputType.number,
@@ -74,7 +72,6 @@ class _OrderPageState extends State<OrderPage> {
             ),
             const SizedBox(height: 16),
 
-            //tombol Submit
            ElevatedButton(
               onPressed: _hitungTotal,
               style: ElevatedButton.styleFrom(
@@ -91,13 +88,13 @@ class _OrderPageState extends State<OrderPage> {
             ),
             const SizedBox(height: 20),
 
-            //total Harga
             Text(
               "Total Harga: Rp $totalHarga",
               style: const TextStyle(
                   fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
             ),
-          ],
+            ],
+          ),
         ),
       ),
     );

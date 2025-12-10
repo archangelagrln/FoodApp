@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'order.dart';
 import 'login.dart';
+import 'profile_page.dart';
 
 class HomePage extends StatefulWidget {
   final String username;
@@ -11,6 +12,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  int _currentIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +21,7 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         backgroundColor: const Color(0xFFFFE6E1),
         elevation: 0,
-        toolbarHeight: 70, // biar agak tinggi
+        toolbarHeight: 70, 
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -55,13 +57,40 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        selectedItemColor: Colors.red,
+        unselectedItemColor: Colors.grey,
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+          if (index == 1) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (context) =>
+                    ProfilePage(username: widget.username),
+              ),
+            );
+          }
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+        ],
+      ),
 
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            //banner promo
             Container(
               margin: const EdgeInsets.all(16),
               height: 160,
@@ -91,15 +120,15 @@ class _HomePageState extends State<HomePage> {
 
             const SizedBox(height: 16),
 
-            // ist menu
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: GridView.count(
-                crossAxisCount: 2, //jml kolom horizontal, berarti setiap grid dibagi menjadi 2
+                crossAxisCount: 2, 
                 shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                childAspectRatio: 1, //tinggi/lebar card
+                childAspectRatio: 1.1, 
                 children: [
                   foodCard(
                     "Sushi",
@@ -145,49 +174,57 @@ class _HomePageState extends State<HomePage> {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           ClipRRect(
             borderRadius:
             const BorderRadius.vertical(top: Radius.circular(16)),
             child: Image.asset(
               imgUrl,
-              height: 120,
+              height: 100,
               width: double.infinity,
               fit: BoxFit.cover,
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.fromLTRB(8, 6, 8, 2),
             child: Text(name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style:
-                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
             child: Text("Rp $price",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                    color: Colors.red, fontWeight: FontWeight.bold)),
+                    color: Colors.red, fontWeight: FontWeight.bold, fontSize: 12)),
           ),
-          const Spacer(),
-          Align(
-            alignment: Alignment.bottomRight,
-            child: IconButton(
-              onPressed: () {
-                //arahkan ke halaman order
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => OrderPage(
-                      nama: name,
-                      harga: price,
-                      imgUrl: imgUrl,
+          Padding(
+            padding: const EdgeInsets.only(right: 4, bottom: 4),
+            child: Align(
+              alignment: Alignment.bottomRight,
+              child: IconButton(
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => OrderPage(
+                        nama: name,
+                        harga: price,
+                        imgUrl: imgUrl,
+                      ),
                     ),
-                  ),
-                );
-              },
-              icon: const Icon(Icons.add_shopping_cart, color: Colors.red),
+                  );
+                },
+                icon: const Icon(Icons.add_shopping_cart, color: Colors.red, size: 20),
               ),
             ),
+          ),
         ],
       ),
     );
